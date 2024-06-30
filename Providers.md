@@ -22,6 +22,43 @@ class AppService {
 export class AppModule {}
 ```
 
+# Class Provider with `useClass`
+
+A class provider can also use the useClass property to specify a different implementation class.
+
+## Purpose
+
+To provide an alternate class implementation for an interface or abstract class.
+
+```typescript
+import { Module, Injectable } from 'nexus-ioc';
+
+interface GreetingService {
+  getGreeting(): string;
+}
+
+@Injectable()
+class EnglishGreetingService implements GreetingService {
+  getGreeting(): string {
+    return 'Hello!';
+  }
+}
+
+@Injectable()
+class SpanishGreetingService implements GreetingService {
+  getGreeting(): string {
+    return '¡Hola!';
+  }
+}
+
+@Module({
+  providers: [
+    { provide: 'GreetingService', useClass: EnglishGreetingService },  // Use EnglishGreetingService as the implementation
+  ],
+})
+export class AppModule {}
+```
+
 # Value Provider
 
 A value provider tells the IoC container to use a specific value for the dependency. This is useful for configuration values or constants.
