@@ -62,7 +62,7 @@ A factory provider tells the IoC container to use a factory function to create t
 * To provide complex or dynamic instances.
 * To run custom initialization logic.
 
-```typescipt
+```typescript
 import { Module, Injectable } from 'nexus-ioc';
 import { uid } from "uid";
 
