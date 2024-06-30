@@ -5,8 +5,7 @@
 Create a module and a provider using decorators.
 
 ```typescript
-import {Module, Injectable} from 'nexus-ioc';
-import {Inject} from "./inject";
+import { Module, Injectable, Inject } from 'nexus-ioc';
 
 @Injectable()
 class DependencyService {
