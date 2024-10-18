@@ -7,7 +7,7 @@ Providers in Nexus IoC are fundamental components that define how the IoC contai
 A class provider tells the IoC container to instantiate a class when a dependency is requested. This is the most common type of provider.
 
 ```typescript
-import { Module, Injectable } from 'nexus-ioc';
+import { Module, Injectable } from '@nexus-ioc/core';
 
 @Injectable()
 class AppService {
@@ -31,7 +31,7 @@ A class provider can also use the useClass property to specify a different imple
 To provide an alternate class implementation for an interface or abstract class.
 
 ```typescript
-import { Module, Injectable } from 'nexus-ioc';
+import { Module, Injectable } from '@nexus-ioc/core';
 
 interface GreetingService {
   getGreeting(): string;
@@ -69,7 +69,7 @@ A value provider tells the IoC container to use a specific value for the depende
 * To share common values across multiple components.
 
 ```typescript
-import { Module, Injectable, Inject } from 'nexus-ioc';
+import { Module, Injectable, Inject } from '@nexus-ioc/core';
 
 const CONFIG = { apiUrl: 'https://api.example.com' };
 
@@ -100,7 +100,7 @@ A factory provider tells the IoC container to use a factory function to create t
 * To run custom initialization logic.
 
 ```typescript
-import { Module, Injectable } from 'nexus-ioc';
+import { Module, Injectable } from '@nexus-ioc/core';
 import { uid } from "uid";
 
 @Module({
