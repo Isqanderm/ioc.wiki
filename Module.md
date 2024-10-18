@@ -231,7 +231,7 @@ In this example:
 # forRoot and forRootAsync
 In Nexus IoC, the forRoot and forRootAsync patterns are used when you want to configure a module globally or initialize it with some options. These patterns are especially useful for modules that need dynamic configuration or initialization, like database modules, authentication, or configuration providers.
 
-# Example
+## Example
 ```typescript
 import { NsModule } from '@nexus-ioc/core';
 
