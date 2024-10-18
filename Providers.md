@@ -171,3 +171,75 @@ class AppService {
 export class AppModule {}
 ```
 Here, the ```@Inject('CONFIG')``` decorator is used directly on the config property, allowing Nexus IoC to inject the dependency after the object is created.
+
+# Optional Decorator
+The @Optional() decorator in Nexus IoC is used when a dependency might not be available in the IoC container. It allows the injection of an optional dependency, meaning that if the provider is not found, the IoC container will not throw an error. Instead, it will inject undefined
+
+## Purpose
+* To make a dependency optional, avoiding errors when the provider is not available.
+* To provide flexibility in situations where certain components or services are not always required.
+
+## Usage in Constructor
+When using @Optional() in the constructor, it allows the container to inject undefined if the dependency is not registered in the container.
+
+```typescript
+import { Injectable, Optional, Inject, Module } from '@nexus-ioc/core';
+
+@Injectable()
+class LoggerService {
+  log(message: string): void {
+    console.log(message);
+  }
+}
+
+@Injectable()
+class AppService {
+  constructor(
+    @Optional() @Inject(LoggerService) private readonly logger?: LoggerService // Dependency might not exist
+  ) {}
+
+  run(): void {
+    if (this.logger) {
+      this.logger.log('App started');
+    } else {
+      console.log('LoggerService is not available');
+    }
+  }
+}
+
+@Module({
+  providers: [AppService],  // LoggerService is not provided
+})
+export class AppModule {}
+```
+
+In this example, the LoggerService is marked as optional in the constructor. Since LoggerService is not provided in the AppModule, the IoC container will inject undefined, and the AppService will run without the logger.
+
+## Usage in Properties
+You can also use the @Optional() decorator on properties, allowing the injection of optional dependencies after the object has been instantiated.
+
+```typescript
+import { Injectable, Optional, Inject, Module } from '@nexus-ioc/core';
+
+@Injectable()
+class AppService {
+  @Optional()
+  @Inject(LoggerService)
+  private readonly logger?: LoggerService;
+
+  run(): void {
+    if (this.logger) {
+      this.logger.log('App started');
+    } else {
+      console.log('LoggerService is not available');
+    }
+  }
+}
+
+@Module({
+  providers: [AppService],  // LoggerService is not provided
+})
+export class AppModule {}
+```
+
+In this case, the logger property will be undefined if LoggerService is not registered in the container.
