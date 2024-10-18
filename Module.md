@@ -107,3 +107,83 @@ class AppService {
 })
 export class AppModule {}
 ```
+
+# Dependency Scope in Nexus IoC
+In Nexus IoC, modules and providers have a specific scope, controlling where and how dependencies can be accessed. Dependencies are resolved by looking at a module's imports and exports, ensuring clear boundaries between different parts of the application.
+
+## How Imports and Exports Work
+Modules can share their providers with other modules by using imports and exports. This system allows you to control which services are available across different modules. If a module needs a provider from another module, it must import that module. If a module wants to share a provider with other modules, it must export that provider.
+
+## Example of Imports and Exports
+
+```typescript
+import { NsModule, Injectable, Inject } from '@nexus-ioc/core';
+
+@Injectable()
+class UserService {
+  getUser() {
+    return 'User';
+  }
+}
+
+@NsModule({
+  providers: [UserService],
+  exports: [UserService], // UserService is made available to other modules
+})
+export class UserModule {}
+
+@Injectable()
+class OrderService {
+  constructor(@Inject(UserService) private userService: UserService) {}
+
+  getOrderDetails() {
+    return `Order for ${this.userService.getUser()}`;
+  }
+}
+
+@NsModule({
+  imports: [UserModule], // UserModule is imported to access UserService
+  providers: [OrderService],
+})
+export class OrderModule {}
+```
+
+* ```UserModule``` defines and exports ```UserService```, making it available to other modules.
+* ```OrderModule``` imports UserModule to gain access to ```UserService```.
+
+## Closest Imports Only
+When Nexus IoC tries to resolve a dependency, it looks only in the imports of the current module. If the required provider isn't found there, it won't search in other modules further up the hierarchy. This ensures that each module only has access to the providers it specifically imports, maintaining modularity and clear boundaries.
+
+For example
+```typescript
+@NsModule({
+  imports: [OrderModule],  // AppModule doesn't import UserModule
+})
+export class AppModule {}
+```
+Here, ```AppModule``` imports ```OrderModule```, but cannot access ```UserService``` because it hasn't imported ```UserModule```. Even though ```UserModule``` is part of the application, it isn't directly available to ```AppModule```.
+
+## Re-Exporting Providers
+Nexus IoC supports re-exporting providers. This means that if a module imports another module and exports it, the providers from the imported module can be passed along to other modules without needing to import them again.
+
+```typescript
+@NsModule({
+  imports: [UserModule],  // Import UserModule
+  exports: [UserModule],  // Re-export UserModule's providers
+})
+export class SharedModule {}
+
+@Module({
+  imports: [SharedModule],  // AppModule imports SharedModule and gains access to UserService
+})
+export class AppModule {}
+```
+
+* ```SharedModule``` imports and re-exports UserModule.
+* ```AppModule``` imports ```SharedModule``` and now has access to ```UserService``` through the re-export.
+
+## Key Takeaways:
+* Imports: A module must import another module to access its providers.
+* Exports: A module must export its providers to share them with other modules.
+* Closest Imports: Dependencies are resolved only in the nearest module's imports.
+* Re-Exporting: Modules can re-export providers to simplify sharing across different parts of the application.
