@@ -5,7 +5,7 @@
 Create a module and a provider using decorators.
 
 ```typescript
-import { Module, Injectable, Inject } from 'nexus-ioc';
+import { NsModule, Injectable, Inject } from '@nexus-ioc/core';
 
 @Injectable()
 class DependencyService {
@@ -25,7 +25,7 @@ export class AppService {
   }
 }
 
-@Module({
+@NsModule({
   providers: [AppService, DependencyService],
 })
 export class AppModule {}
@@ -36,7 +36,7 @@ export class AppModule {}
 Create and bootstrap your application.
 
 ```typescript
-import { NexusApplicationsServer } from 'nexus-ioc';
+import { NexusApplicationsServer } from '@nexus-ioc/core/dist/server';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
