@@ -22,7 +22,7 @@ A module is defined by decorating a class with the @Module decorator. The decora
 
 ### Example 1: Basic Module
 ```typescript
-import { Module, Injectable } from 'nexus-ioc';
+import { NsModule, Injectable } from '@nexus-ioc/core';
 
 @Injectable()
 class AppService {
@@ -31,7 +31,7 @@ class AppService {
   }
 }
 
-@Module({
+@NsModule({
   providers: [AppService],
 })
 export class AppModule {}
@@ -42,7 +42,7 @@ export class AppModule {}
 In this example, we define a module that depends on another module. This is achieved using the imports property.
 
 ```typescript
-import { Module, Injectable } from 'nexus-ioc';
+import { NsModule, Injectable } from '@nexus-ioc/core';
 
 @Injectable()
 class DependencyService {
@@ -65,7 +65,7 @@ class AppService {
   }
 }
 
-@Module({
+@NsModule({
   imports: [DependencyModule],
   providers: [AppService],
 })
@@ -77,7 +77,7 @@ export class AppModule {}
 In this example, we define a module that exports its providers to be used by other modules.
 
 ```typescript
-import { Module, Injectable } from 'nexus-ioc';
+import { NsModule, Injectable } from '@nexus-ioc/core';
 
 @Injectable()
 class SharedService {
@@ -101,7 +101,7 @@ class AppService {
   }
 }
 
-@Module({
+@NsModule({
   imports: [SharedModule],
   providers: [AppService],
 })
