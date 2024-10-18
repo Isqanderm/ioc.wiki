@@ -116,14 +116,14 @@ export class AppModule {}
 
 # Inject Decorator
 
-The @Inject() decorator is a key feature in Nexus IoC for injecting dependencies. It can be used to explicitly define which provider to inject, ensuring that even if multiple providers exist, the correct one is used. The @Inject() decorator can be applied to both constructor parameters and class properties.
+The ```@Inject()``` decorator is a key feature in Nexus IoC for injecting dependencies. It can be used to explicitly define which provider to inject, ensuring that even if multiple providers exist, the correct one is used. The @Inject() decorator can be applied to both constructor parameters and class properties.
 
 ## Purpose
 To explicitly inject a specific dependency when multiple providers or tokens exist.
 To inject a dependency at the property level or constructor level.
 
 ## Usage in Constructor
-The most common use case for @Inject() is in the constructor, where it is used to inject dependencies when a class is instantiated by the IoC container. This is useful when you need to inject a value or a specific provider by token.
+The most common use case for ```@Inject()``` is in the constructor, where it is used to inject dependencies when a class is instantiated by the IoC container. This is useful when you need to inject a value or a specific provider by token.
 
 ```typescript
 import { Injectable, Inject, NsModule } from '@nexus-ioc/core';
@@ -145,7 +145,7 @@ class AppService {
 export class AppModule {}
 ```
 
-In this example, the @Inject('CONFIG') decorator tells Nexus IoC to inject the CONFIG value when the AppService is instantiated. This ensures that the correct value is passed into the constructor.
+In this example, the ```@Inject('CONFIG')``` decorator tells Nexus IoC to inject the CONFIG value when the AppService is instantiated. This ensures that the correct value is passed into the constructor.
 
 ## Usage in Properties
 In addition to constructor injection, Nexus IoC allows property-based injection. The @Inject() decorator can be applied directly to class properties, allowing dependencies to be injected after the object has been instantiated. This can be useful when you want to avoid passing dependencies through the constructor or when dependencies need to be set after object creation.
@@ -170,4 +170,4 @@ class AppService {
 })
 export class AppModule {}
 ```
-Here, the @Inject('CONFIG') decorator is used directly on the config property, allowing Nexus IoC to inject the dependency after the object is created.
+Here, the ```@Inject('CONFIG')``` decorator is used directly on the config property, allowing Nexus IoC to inject the dependency after the object is created.
