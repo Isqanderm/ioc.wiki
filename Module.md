@@ -12,7 +12,7 @@ The @Module decorator is a crucial part of the Nexus IoC library, used to define
 
 A module is defined by decorating a class with the @Module decorator. The decorator takes an object with metadata properties that describe the module, including its providers, imports, and exports.
 
-## Properties of @Module Decorator
+## Properties of @NsModule Decorator
 
 * imports: An array of modules that are required by this module. These modules will be imported and their exported providers will be available in the current module.
 * providers: An array of providers that will be instantiated by the IoC container and can be injected into other components within the module.
