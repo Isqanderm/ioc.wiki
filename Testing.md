@@ -2,9 +2,9 @@
 
 ## Usage example:
 
-```
-import { Injectable } from 'nexus-ioc';
-import { Test } from 'nexus-ioc-testing';
+```typescript
+import { Injectable } from '@nexus-ioc/core';
+import { Test } from '@nexus-ioc/testing';
 
 describe('AppModule', () => {
   it('should create instance', async () => {
