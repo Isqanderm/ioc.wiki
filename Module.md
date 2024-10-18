@@ -187,3 +187,43 @@ export class AppModule {}
 * Exports: A module must export its providers to share them with other modules.
 * Closest Imports: Dependencies are resolved only in the nearest module's imports.
 * Re-Exporting: Modules can re-export providers to simplify sharing across different parts of the application.
+
+# @Global Decorator in Nexus IoC
+In Nexus IoC, the @Global decorator is used to mark a module as global, which means that its providers will be available across the entire application without needing to explicitly import the module in other modules. Once a module is marked as global, all of its exported providers can be injected anywhere in the application, regardless of the module boundaries.
+
+## Purpose of @Global
+* *Simplify dependency management*: By marking a module as global, you make its providers available throughout the application without repeatedly importing the same module.
+* *Useful for shared services*: Common services like logging, configuration, or utilities can be defined in a global module so that they are accessible from any module in the app.
+
+## Example of a Global Module
+
+```typescript
+import { NsModule, Global, Injectable } from '@nexus-ioc/core';
+
+@Injectable()
+class ConfigService {
+  getConfig() {
+    return 'App Config';
+  }
+}
+
+@Global()
+@NsModule({
+  providers: [ConfigService],
+  exports: [ConfigService],  // Export to make the service available globally
+})
+export class ConfigModule {}
+```
+
+In this example:
+* ```ConfigService``` is provided in the ```ConfigModule```.
+* The ```@Global()``` decorator makes ```ConfigModule``` global, so ```ConfigService``` is now available throughout the entire app without importing ```ConfigModule``` in every other module.
+
+## Key Points:
+* *Global Availability*: Any provider exported by a global module can be injected into any part of the application without importing the module.
+* *Single Registration*: You only need to register a global module once, and it will be automatically available across all other modules.
+* *Typical Use Cases*: Shared services like configuration, logging, or common utilities are ideal candidates for being part of a global module.
+
+## Best Practices:
+* Use the ```@Global``` decorator for services that need to be accessed across multiple modules without redundancy.
+* Avoid overusing global modules as it can make dependency management harder to track in very large applications. Only mark modules as global if their services are truly application-wide concerns.
