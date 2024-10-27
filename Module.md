@@ -249,6 +249,12 @@ export class ConfigModule {
           provide: 'CONFIG_OPTIONS',
           useValue: options, // Pass the options to the providers
         },
+        {
+          provide: 'ASYNC_CONFIG_OPTIONS',
+          useFactory: async () => {
+            return options;
+          }
+        }
       ],
       exports: ['CONFIG_OPTIONS'], // Export so it can be used globally
     };
@@ -307,7 +313,7 @@ export class UserModule {
       providers: [
         {
           provide: UserService,
-          useFactory: () => new UserService(options), // Create UserService with options
+          useFactory: () => new UserService(options), // Create UserService with options. can be sync or async
         },
       ],
       exports: [UserService], // Export UserService for use in other modules
