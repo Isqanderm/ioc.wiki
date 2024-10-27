@@ -228,8 +228,8 @@ In this example:
 * Use the ```@Global``` decorator for services that need to be accessed across multiple modules without redundancy.
 * Avoid overusing global modules as it can make dependency management harder to track in very large applications. Only mark modules as global if their services are truly application-wide concerns.
 
-# forRoot and forRootAsync
-In Nexus IoC, the forRoot and forRootAsync patterns are used when you want to configure a module globally or initialize it with some options. These patterns are especially useful for modules that need dynamic configuration or initialization, like database modules, authentication, or configuration providers.
+# forRoot
+In Nexus IoC, the forRoot patterns are used when you want to configure a module globally or initialize it with some options. These patterns are especially useful for modules that need dynamic configuration or initialization, like database modules, authentication, or configuration providers.
 
 ## Example
 ```typescript
@@ -271,70 +271,8 @@ import { ConfigModule } from './config.module';
 export class AppModule {}
 ```
 
-## forRootAsync Method
-The forRootAsync method is similar to forRoot, but it allows for asynchronous configuration. This is useful when you need to retrieve configuration options from an external source, such as a remote server or environment variables, before initializing the module.
-
-## Purpose of forRootAsync
-* *Asynchronous configuration*: Ideal when the configuration is not available at the time of module definition (e.g., when fetching from a database or external service).
-* *Dynamic setup*: Supports custom logic for building the module's configuration.
-
-## Example of forRootAsync
-```typescript
-import { NsModule, Injectable } from '@nexus-ioc/core';
-
-interface ConfigOptions {
-  apiUrl: string;
-}
-
-@Injectable()
-class ConfigService {
-  async getOptions(): Promise<ConfigOptions> {
-    // Simulate fetching configuration from an external source
-    return new Promise((resolve) => {
-      setTimeout(() => resolve({ apiUrl: 'https://api.async.example.com' }), 1000);
-    });
-  }
-}
-
-@NsModule({
-  providers: [ConfigService],
-})
-export class ConfigModule {
-  static forRootAsync() {
-    return {
-      module: ConfigModule,
-      providers: [
-        {
-          provide: 'CONFIG_OPTIONS',
-          useFactory: async (configService: ConfigService) =>
-            configService.getOptions(),
-          inject: [ConfigService], // Inject ConfigService to fetch options
-        },
-      ],
-      exports: ['CONFIG_OPTIONS'],
-    };
-  }
-}
-```
-
-* The ```ConfigModule``` uses forRootAsync to asynchronously fetch the configuration options from ```ConfigService```.
-* The ```useFactory``` function returns a promise, and the resolved value is used as the configuration options.
-
-## Usage
-```typescript
-import { NsModule } from '@nexus-ioc/core';
-import { ConfigModule } from './config.module';
-
-@NsModule({
-  imports: [
-    ConfigModule.forRootAsync(),  // Asynchronously fetch configuration options
-  ],
-})
-export class AppModule {}
-```
-
-# forFeature and forFeatureAsync
-```forFeature``` and ```forFeatureAsync``` are used to define feature modules that provide specific providers and services to the application. These methods are particularly useful for creating modules that may require additional configuration or initialization, allowing you to organize your codebase into distinct areas of concern.
+# forFeature
+```forFeature``` are used to define feature modules that provide specific providers and services to the application. These methods are particularly useful for creating modules that may require additional configuration or initialization, allowing you to organize your codebase into distinct areas of concern.
 
 ## ```forFeature``` Method
 The ```forFeature``` method is used to create a feature module that registers providers and services related to a specific feature of the application. This method allows you to pass in configuration options that are used to set up the feature providers.
@@ -389,74 +327,6 @@ import { UserModule } from './user.module';
 @NsModule({
   imports: [
     UserModule.forFeature({ userRole: 'admin' }), // Pass feature-specific options
-  ],
-})
-export class AppModule {}
-```
-
-## ```forFeatureAsync``` Method
-The ```forFeatureAsync``` method allows for asynchronous configuration of feature modules. This is useful when the feature configuration needs to be retrieved from an external source, such as a database or an API, before initializing the feature providers.
-
-## Purpose of ```forFeatureAsync```
-* *Asynchronous feature configuration*: Supports fetching configuration values asynchronously before initializing the feature.
-* *Dynamic setup*: Useful for features that rely on external data or dynamic parameters.
-
-## Example of ```forFeatureAsync```
-
-```typescript
-import { NsModule, Injectable } from '@nexus-ioc/core';
-
-interface UserFeatureOptions {
-  userRole: string;
-}
-
-@Injectable()
-class UserService {
-  constructor(private options: UserFeatureOptions) {}
-
-  getUserRole() {
-    return this.options.userRole;
-  }
-}
-
-@NsModule({})
-export class UserModule {
-  static forFeatureAsync() {
-    return {
-      module: UserModule,
-      providers: [
-        {
-          provide: UserService,
-          useFactory: async () => {
-            const options: UserFeatureOptions = await fetchUserOptions(); // Simulate fetching options
-            return new UserService(options); // Create UserService with fetched options
-          },
-        },
-      ],
-      exports: [UserService],
-    };
-  }
-}
-
-// Simulate an async function to fetch user options
-async function fetchUserOptions(): Promise<UserFeatureOptions> {
-  return new Promise((resolve) => {
-    setTimeout(() => resolve({ userRole: 'admin' }), 1000); // Simulate a delay
-  });
-}
-```
-
-* ```UserModule``` defines a forFeatureAsync method that asynchronously fetches the user options.
-* The ```UserService``` is created using the fetched options, making it available to other components after the options are resolved.
-
-## Usage
-```typescript
-import { NsModule } from '@nexus-ioc/core';
-import { UserModule } from './user.module';
-
-@NsModule({
-  imports: [
-    UserModule.forFeatureAsync(), // Asynchronously fetch feature-specific options
   ],
 })
 export class AppModule {}
