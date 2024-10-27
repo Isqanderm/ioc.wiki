@@ -256,7 +256,7 @@ export class ConfigModule {
           }
         }
       ],
-      exports: ['CONFIG_OPTIONS'], // Export so it can be used globally
+      exports: ['CONFIG_OPTIONS', 'ASYNC_CONFIG_OPTIONS'], // Export so it can be used globally
     };
   }
 }
